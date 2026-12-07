@@ -20,12 +20,12 @@ pkill -f "kitty --class $CLASS" 2>/dev/null || true
 
 # cancelar: so limpa o preselect
 if [ "$dir" = "none" ]; then
-    hyprctl dispatch layoutmsg "preselect none" >/dev/null 2>&1 || true
+    hyprctl dispatch 'hl.dsp.layout("preselect none")' >/dev/null 2>&1 || true
     exit 0
 fi
 
 # dispara o preselect real (o efeito que ja existia)
-hyprctl dispatch layoutmsg "preselect $dir" >/dev/null
+hyprctl dispatch "hl.dsp.layout('preselect $dir')" >/dev/null
 
 # geometria da janela ativa; se o workspace estiver vazio nao ha o que mostrar
 win="$(hyprctl activewindow -j 2>/dev/null || echo '{}')"
@@ -64,4 +64,7 @@ while [ "$i" -lt 60 ]; do
 done
 [ -n "$addr" ] || exit 0
 
-hyprctl --batch "dispatch resizewindowpixel exact $W $H,address:$addr ; dispatch movewindowpixel exact $X $Y,address:$addr" >/dev/null
+# Hyprland >= 0.57: sem relative = coordenadas exatas (era resize/movewindowpixel exact)
+hyprctl eval "local w = 'address:$addr'
+hl.dispatch(hl.dsp.window.resize({ x = $W, y = $H, window = w }))
+hl.dispatch(hl.dsp.window.move({ x = $X, y = $Y, window = w }))" >/dev/null

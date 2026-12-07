@@ -26,7 +26,7 @@
   ],
 
   // Sem persistent-workspaces aqui: o Hyprland ja persiste os workspaces
-  // por monitor (ver conf/host.conf).
+  // por monitor (ver conf/host-<hostname>.lua).
   "hyprland/workspaces": {
     "format": "{name}",
     "sort-by": "number"
@@ -96,8 +96,8 @@
     "exec": "~/.config/hypr/waybar/scripts/vpn-sonicwall.sh",
     "interval": 5,
     "signal": 8,
-    "on-click": "hyprctl dispatch exec 'kitty --class Vpn -e tmux-vpn-sonicwall.sh'",
-    "on-click-right": "hyprctl dispatch exec '~/bin/stop-tmux-vpn-sonicwall.sh'",
+    "on-click": "hyprctl dispatch 'hl.dsp.exec_cmd(\"kitty --class Vpn -e tmux-vpn-sonicwall.sh\")'",
+    "on-click-right": "hyprctl dispatch 'hl.dsp.exec_cmd(\"~/bin/stop-tmux-vpn-sonicwall.sh\")'",
     "tooltip": false
   },
 

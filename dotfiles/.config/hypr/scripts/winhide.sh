@@ -9,9 +9,10 @@ ws=$(hyprctl activeworkspace -j | jq -r '.id')
 addr=$(hyprctl clients -j \
     | jq -r --arg w "special:hidden" '[.[] | select(.workspace.name == $w)] | min_by(.focusHistoryID) | .address // empty')
 
+# Hyprland >= 0.57: `hyprctl dispatch` recebe um dispatcher Lua (hl.dsp.*).
 if [ -z "$addr" ]; then
-    hyprctl dispatch movetoworkspacesilent special:hidden
+    hyprctl dispatch "hl.dsp.window.move({ workspace = 'special:hidden', follow = false })"
 else
-    hyprctl dispatch movetoworkspacesilent "$ws,address:$addr"
-    hyprctl dispatch focuswindow "address:$addr"
+    hyprctl dispatch "hl.dsp.window.move({ workspace = $ws, follow = false, window = 'address:$addr' })"
+    hyprctl dispatch "hl.dsp.focus({ window = 'address:$addr' })"
 fi

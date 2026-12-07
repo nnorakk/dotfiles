@@ -12,5 +12,5 @@ new=$((cur + ${1:-0}))
 [ "$new" -gt 60 ] && new=60
 
 echo "$new" > "$STATE"
-hyprctl keyword general:gaps_in "$new"
-hyprctl keyword general:gaps_out "$((new * 2))"
+# Hyprland >= 0.57: `hyprctl keyword` nao existe mais; opcoes via hl.config.
+hyprctl eval "hl.config({ general = { gaps_in = $new, gaps_out = $((new * 2)) } })"

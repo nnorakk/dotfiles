@@ -8,10 +8,10 @@
     #  pular use --skip-tags hyprland.)
     #
     # Config (fonte da verdade): dotfiles/.config/hypr -> ~/.config/hypr (symlink).
-    # Por-maquina: conf/host.conf e um symlink escolhido pelo hostname
-    #   host-darkstar.conf = trabalho, 2 monitores
-    #   host-quasar.conf   = casa, 1 monitor
-    # (host.conf e' gitignorado — estado local de cada maquina.)
+    # Config em Lua (Hyprland >= 0.57 nao le mais hyprlang/.conf).
+    # Por-maquina: o hyprland.lua carrega conf/host-<hostname>.lua sozinho
+    #   host-darkstar.lua = trabalho, 2 monitores
+    #   host-quasar.lua   = casa, 1 monitor
     #
     # Pre-requisito compartilhado com o bspwm: cedilha (GTK/QT_IM_MODULE +
     # Compose) e' feito pela role keyboard (tag keyboard).
@@ -74,28 +74,27 @@
         force: true
       tags: hyprland, links
 
-    # --- Selecao por-maquina: host.conf -> host-<hostname>.conf ----------
+    # --- Config por-maquina: conf/host-<hostname>.lua ---------------------
+    # O hyprland.lua escolhe o arquivo pelo hostname; aqui so conferimos que
+    # ele existe e removemos o symlink host.conf da era hyprlang (< 0.57).
+    - name: Remove o symlink legado conf/host.conf (hyprlang)
+      ansible.builtin.file:
+        path: "{{ lookup('env', 'HOME') }}/.config/hypr/conf/host.conf"
+        state: absent
+      tags: hyprland
+
     - name: Confirma que existe a config desta maquina
       ansible.builtin.stat:
-        path: "{{ lookup('env', 'HOME') }}/.config/hypr/conf/host-{{ ansible_facts['hostname'] }}.conf"
+        path: "{{ lookup('env', 'HOME') }}/.config/hypr/conf/host-{{ ansible_facts['hostname'] }}.lua"
       register: host_conf
       tags: hyprland
 
-    - name: Aponta host.conf para a config da maquina (darkstar/quasar/...)
-      ansible.builtin.file:
-        src: "host-{{ ansible_facts['hostname'] }}.conf"
-        dest: "{{ lookup('env', 'HOME') }}/.config/hypr/conf/host.conf"
-        state: link
-        force: true
-      when: host_conf.stat.exists
-      tags: hyprland
-
-    - name: Avisa se falta host-<hostname>.conf para esta maquina
+    - name: Avisa se falta host-<hostname>.lua para esta maquina
       ansible.builtin.debug:
         msg: >-
-          Nao ha conf/host-{{ ansible_facts['hostname'] }}.conf. Crie um (copie de
-          host-darkstar.conf ou host-quasar.conf e ajuste monitores/workspaces)
-          e rode de novo, ou aponte conf/host.conf manualmente.
+          Nao ha conf/host-{{ ansible_facts['hostname'] }}.lua. Crie um (copie de
+          host-darkstar.lua ou host-quasar.lua e ajuste monitores/workspaces).
+          Sem ele o Hyprland sobe com um monitor generico e avisa na tela.
       when: not host_conf.stat.exists
       tags: hyprland
 

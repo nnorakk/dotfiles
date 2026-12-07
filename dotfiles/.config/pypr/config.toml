@@ -5,7 +5,7 @@
 # Aqui so o "term" (terminal dropdown estilo quake): o special workspace
 # nativo nao anima a descida nem esconde ao perder foco — o pyprland faz os dois.
 # O tmux-scratch e a gaveta super+d (hide-all / special:hidden) seguem
-# nativos do Hyprland (ver conf/scratchpads.conf e scripts/hide-all.sh).
+# nativos do Hyprland (ver conf/scratchpads.lua e scripts/hide-all.sh).
 # =====================================================================
 
 [pyprland]

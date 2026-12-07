@@ -1,7 +1,7 @@
 # Atalhos Hyprland — dia a dia
 
 > `Super` = tecla mod. Terminal = `kitty`. Gerado a partir de
-> `conf/binds.conf` e `conf/scratchpads.conf`. Herança direta do antigo `sxhkdrc`.
+> `conf/binds.lua` e `conf/scratchpads.lua`. Herança direta do antigo `sxhkdrc`.
 
 ## Essencial
 | Atalho | Ação |

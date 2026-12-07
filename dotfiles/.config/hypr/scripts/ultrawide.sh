@@ -6,11 +6,12 @@
 STATE="${XDG_RUNTIME_DIR:-/tmp}/hypr-ultrawide"
 PAD=760
 
+# Hyprland >= 0.57: `hyprctl keyword` nao existe mais; opcoes via hl.config.
 if [ -f "$STATE" ]; then
     rm -f "$STATE"
-    hyprctl keyword general:gaps_out 4
+    hyprctl eval 'hl.config({ general = { gaps_out = 4 } })'
 else
     touch "$STATE"
-    # gaps_out aceita: topo direita baixo esquerda
-    hyprctl keyword general:gaps_out "4 $PAD 4 $PAD"
+    # gaps_out aceita uma tabela por lado
+    hyprctl eval "hl.config({ general = { gaps_out = { top = 4, right = $PAD, bottom = 4, left = $PAD } } })"
 fi

@@ -6,7 +6,7 @@
 ; o script coleta o dado e traduz o markup para uma arvore de widgets
 ; (scripts/conky2eww.py), injetada via (literal).
 ;
-; Subir (so darkstar, monitor DP-3):  eww open saldo   (ver host-darkstar.conf)
+; Subir (so darkstar, monitor DP-3):  eww open saldo   (ver conf/host-darkstar.lua)
 ; =====================================================================
 
 ; Arvore de widgets (string) gerada pelo coletor; recarrega a cada 300s.

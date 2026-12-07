@@ -1,7 +1,7 @@
 #!/bin/sh
 # Randomiza a cor da borda da janela em foco (col.active_border) via
-# `hyprctl keyword`. O modo --loop roda dentro da sessao (lancado por
-# exec-once no hyprland.conf), pois hyprctl precisa do
+# `hyprctl eval` (hl.config). O modo --loop roda dentro da sessao (lancado
+# no autostart do hyprland.lua), pois hyprctl precisa do
 # HYPRLAND_INSTANCE_SIGNATURE e XDG_RUNTIME_DIR da sessao.
 #
 # Uso:
@@ -15,7 +15,8 @@ colors="00ded1 00ffff 406ea5 7fff00 7fffd4 8b008b d6006e daa520 ff00ff ffd700"
 set_random() {
     # escolhe uma cor aleatoria da lista
     n=$(printf '%s\n' $colors | shuf -n1)
-    hyprctl keyword general:col.active_border "rgba(${n}ee)" >/dev/null
+    # Hyprland >= 0.57: `hyprctl keyword` nao existe mais; opcoes via hl.config.
+    hyprctl eval "hl.config({ general = { col = { active_border = 'rgba(${n}ee)' } } })" >/dev/null
 }
 
 case "${1:-}" in

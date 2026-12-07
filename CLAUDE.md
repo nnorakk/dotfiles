@@ -76,11 +76,23 @@ com AUR (`hyprland`, `wayland`).
 A config vive em `dotfiles/.config/hypr/` e é symlinkada inteira para
 `~/.config/hypr`. Os `binds`/`rules`/`scratchpads` e os scripts são
 compartilhados entre máquinas; o que varia por máquina (monitores, workspaces e
-qual waybar subir) fica em `conf/host-<hostname>.conf`, escolhido pelo symlink
-**`conf/host.conf`** — que é **gitignorado** (estado local) e recriado pelo
-deploy a partir do hostname. Para uma máquina nova, crie o
-`conf/host-<hostname>.conf` (copie de `host-darkstar.conf` p/ 2 monitores ou
-`host-quasar.conf` p/ 1) antes de rodar a tag. O ç no Chrome sob Wayland é
+qual waybar subir) fica em `conf/host-<hostname>.lua`, que o `hyprland.lua`
+carrega sozinho pelo hostname (`/etc/hostname`). Para uma máquina nova, crie o
+`conf/host-<hostname>.lua` (copie de `host-darkstar.lua` p/ 2 monitores ou
+`host-quasar.lua` p/ 1); sem ele o Hyprland sobe com monitor genérico e avisa
+na tela.
+
+**Desde o Hyprland 0.57 a config é Lua** (`hyprland.lua` + `conf/*.lua`): o
+hyprlang (`.conf`) foi removido do compositor e não é mais lido — se o
+`hyprland.lua` some, o Hyprland gera um de exemplo e ignora o resto. A API
+está nos stubs `/usr/share/hypr/stubs/hl.meta.lua`; valide antes de recarregar
+com `Hyprland --verify-config -c ~/.config/hypr/hyprland.lua`. O
+`hyprctl keyword` não existe mais (use `hyprctl eval 'hl.config({...})'`) e o
+`hyprctl dispatch` recebe dispatcher Lua (`hyprctl dispatch
+'hl.dsp.dpms({ action = "off" })'`). Cuidado: em `float`/`pin`/`dpms` o
+`action` aceita só `toggle`/`enable`/`on`/`disable`/`off` — outro valor vira
+toggle em silêncio. `hypridle.conf`/`hyprlock.conf` continuam em hyprlang
+(são de outros programas). O ç no Chrome sob Wayland é
 resolvido forçando XWayland (sub-tag `chrome`); o cedilha base continua na role
 `keyboard`.
 
@@ -98,8 +110,8 @@ os workspaces). Hoje há um widget, `saldo` (monitor auxiliar do darkstar):
 ponto e passa por `scripts/conky2eww.py` — este traduz o markup em formato
 conky (`${colorN}`, `${font}`, `${alignr}`, `${hr}`, `${voffset}`) numa árvore
 de widgets eww injetada via `(literal)`. A janela sobe só no darkstar (depende
-do 2º monitor + coletor do trabalho), via `exec-once = eww open saldo` no
-`host-darkstar.conf`.
+do 2º monitor + coletor do trabalho), via o watcher `scripts/eww-watch.sh`
+lançado no autostart do `conf/host-darkstar.lua`.
 
 ## Como editar
 

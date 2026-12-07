@@ -13,14 +13,15 @@ dir="$1"
 #   0 = nenhum, 1 = maximizado (monocle), 2 = fullscreen real
 fs=$(hyprctl activewindow -j | jq -r '.fullscreen')
 
+# Hyprland >= 0.57: `hyprctl dispatch` recebe um dispatcher Lua (hl.dsp.*).
 if [ "$dir" = "prev" ]; then
-    hyprctl dispatch cyclenext prev
+    hyprctl dispatch 'hl.dsp.window.cycle_next({ next = false })'
 else
-    hyprctl dispatch cyclenext
+    hyprctl dispatch 'hl.dsp.window.cycle_next()'
 fi
 
-# Reaplica o mesmo estado na janela recem-focada. fullscreenstate recebe o
-# mesmo valor lido acima (internal), com -1 no client para nao mexer nele.
-if [ "$fs" != "0" ] && [ "$fs" != "null" ]; then
-    hyprctl dispatch fullscreenstate "$fs" -1
-fi
+# Reaplica o mesmo estado na janela recem-focada.
+case "$fs" in
+    1) hyprctl dispatch 'hl.dsp.window.fullscreen({ mode = "maximized", action = "set" })' ;;
+    2) hyprctl dispatch 'hl.dsp.window.fullscreen({ mode = "fullscreen", action = "set" })' ;;
+esac

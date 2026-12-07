@@ -16,9 +16,9 @@ id_rsa*
 *.bak
 *.bak.*
 
-# Estado por-maquina (nao sincronizar): symlink que escolhe a config do host.
-# O deploy (tag hyprland) recria este link por maquina, a partir de
-# host-<hostname>.conf. Sincronizar o link faria darkstar e quasar brigarem.
+# LEGADO (hyprlang, Hyprland < 0.57): symlink que escolhia a config do host.
+# Desde o 0.57 o hyprland.lua escolhe conf/host-<hostname>.lua pelo hostname;
+# o deploy (tag hyprland) apaga este link onde ele ainda existir.
 dotfiles/.config/hypr/conf/host.conf
 
 # Artefatos locais do codex
