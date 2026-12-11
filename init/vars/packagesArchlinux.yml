@@ -170,6 +170,7 @@ packages:
   - k9s # ferramenta cli para administrar clusters k9s
   - redshift # controla a temperatura dad cor do screen
   - cronie # crontab nao instalado por padrao no arch
+  - earlyoom # mata processos antes do sistema travar por falta de memoria
   - pavucontrol # pulseaudio volume controle permite selecionar dispositivo saida volume
   - asciinema # grava terminal
   - xbindkeys # lancar comandos do teclado/mouse em x
